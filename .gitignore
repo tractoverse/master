@@ -10,3 +10,5 @@ PLAN.md
 references.bib
 AGENTS.md
 docs
+inst/doc
+**/.quarto/
