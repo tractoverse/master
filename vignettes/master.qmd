@@ -126,23 +126,19 @@ sc@bundle_data$role
 ## Visualizing with rtists
 
 If `rtists` is installed, bundles and bundle sets render directly in an
-interactive 3D viewer (three.js or plotly). From a plain R session this opens
-in your browser; in Positron it appears in the Viewer pane:
+interactive 3D viewer (three.js by default, or plotly). From a plain R session
+this opens in your browser; in Positron it appears in the Viewer pane, and in
+the rendered HTML it is embedded as an interactive widget:
 
 ```{r}
 #| label: fig-3d
-#| eval: false
+#| message: false
 rtists::plot3d(sc)
 ```
 
-```{r}
-#| label: fig-3d-static
-#| fig-cap: "The crossing scenario rendered with rtists::plot3d()."
-#| message: false
-if (requireNamespace("rtists", quietly = TRUE)) {
-  rtists::plot3d(sc, backend = "plotly", width = 520, height = 320)
-}
-```
+The default `backend = "threejs"` requires no extra packages. If you prefer the
+plotly backend and have the `plotly` package installed, pass
+`backend = "plotly"` instead.
 
 ## Exporting to CSV
 
