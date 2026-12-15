@@ -96,5 +96,10 @@ The MASTER design follows the functional-data generative approach
 developed for diffusion-MRI tractography evaluation, building on the
 `fiber` package and the `rtists` visualization stack.
 
+Francesco Passarotto (2016). *MASTER: a multivariate axonal simulator
+for tractography evaluation in R towards reliable reconstruction of
+brain white matter fascicles*. Master’s thesis, Politecnico di Milano.
+<https://www.politesi.polimi.it/handle/10589/120661>
+
 You will still need to render `README.qmd` regularly, to keep
 `README.md` up-to-date. `devtools::build_readme()` is handy for this.
