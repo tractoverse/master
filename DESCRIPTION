@@ -12,7 +12,10 @@ Description: Simulation of white-matter bundles (fascicles) and
     with smooth bending arms,
     reparametrized by curvilinear arc length, and perturbed by zero-mean
     functional random fields of axons expressed in a B-spline basis with
-    exponentially autocorrelated Gaussian coefficients. Emits
+    exponentially autocorrelated Gaussian coefficients. The generative
+    model is described in the Master's thesis of F. Passarotto (2016),
+    'MASTER: a multivariate axonal simulator for tractography evaluation
+    in R', Politecnico di Milano. Emits
     fiber::bundle objects ready for interactive visualization with
     'rtists'.
 License: MIT + file LICENSE
