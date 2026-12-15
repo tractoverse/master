@@ -41,7 +41,12 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rcmdcheck
+          # `local::.` pre-installs master into the workflow library. On
+          # Windows, the R subprocess spawned by the quarto CLI during the
+          # vignette rebuild does not see the temp library R CMD build installs
+          # the package into (quarto-dev/quarto-r#217); a pre-installed copy in
+          # R_LIBS_USER avoids the "there is no package called 'master'" failure.
+          extra-packages: any::rcmdcheck, local::.
           needs: check
 
       - uses: r-lib/actions/check-r-package@v2
