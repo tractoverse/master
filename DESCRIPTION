@@ -31,7 +31,8 @@ Suggests:
     rmarkdown,
     rtists,
     mockthat,
-    tinytest
+    tinytest,
+    quarto
 URL: 
     https://github.com/tractoverse/master,
     https://tractoverse.github.io/master/
@@ -39,3 +40,4 @@ BugReports: https://github.com/tractoverse/master/issues
 Config/roxygen2/version: 8.1.2
 Config/roxygen2/markdown: TRUE
 Roxygen: list(markdown = TRUE)
+VignetteBuilder: quarto
