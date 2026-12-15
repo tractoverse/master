@@ -7,6 +7,9 @@
 <!-- badges: start -->
 
 [![R-CMD-check](https://github.com/tractoverse/master/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/tractoverse/master/actions/workflows/R-CMD-check.yaml)
+[![pkgdown](https://img.shields.io/badge/pkgdown-website-green?style=flat&labelColor=58ade2)](https://tractoverse.github.io/master/)
+[![CRAN
+status](https://www.r-pkg.org/badges/version/master)](https://CRAN.R-project.org/package=master)
 [![Codecov test
 coverage](https://codecov.io/gh/tractoverse/master/graph/badge.svg)](https://app.codecov.io/gh/tractoverse/master)
 <!-- badges: end -->
