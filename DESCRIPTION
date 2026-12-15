@@ -1,12 +1,13 @@
 Package: master
 Title: Multivariate Axonal Simulator for Tractography Evaluation
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R: 
     person("Aymeric", "Stamm", , "aymeric.stamm@cnrs.fr", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0002-8725-3654"))
 Description: Simulation of white-matter bundles (fascicles) and
     microstructural attributes for diffusion MRI tractography. Implements
-    the FDA-based generative model of the MASTER design: a centerline
+    the functional data analysis (FDA)-based generative model of the
+    MASTER design: a centerline
     reference pathway is assembled from a flat central interaction segment
     with smooth bending arms,
     reparametrized by curvilinear arc length, and perturbed by zero-mean
@@ -17,22 +18,21 @@ Description: Simulation of white-matter bundles (fascicles) and
 License: MIT + file LICENSE
 Encoding: UTF-8
 Imports:
+    S7,
     cli,
     fiber,
-    methods,
     rlang
 Suggests:
     knitr,
     pkgdown,
     rmarkdown,
     rtists,
+    mockthat,
     tinytest
-Remotes: tractoverse/rtists
 URL: 
     https://github.com/tractoverse/master,
     https://tractoverse.github.io/master/
 BugReports: https://github.com/tractoverse/master/issues
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Config/roxygen2/markdown: TRUE
 Roxygen: list(markdown = TRUE)
-

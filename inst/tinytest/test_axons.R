@@ -45,3 +45,12 @@ Sig <- master:::.bspline_covariance(10, variance = 1, autocorrelation = 2)
 expect_true(isSymmetric(Sig))
 expect_true(all(eigen(Sig, symmetric = TRUE)$values > 0))
 expect_equal(Sig[1, 2], exp(-1 / 2))
+
+# Input validation.
+expect_error(create_axons(cbind(X = 1:5, Y = 1:5), n_axons = 2), "N x 3")
+expect_error(create_axons(cl, n_axons = 0), "n_basis")
+expect_error(create_axons(cl, n_basis = 200), "n_basis")
+expect_error(create_axons(cl, n_axons = 2, radius = 1:3), "radius")
+# radius length n works; seed gives reproducibility.
+bv2 <- create_axons(cl, n_axons = 3, radius = seq_len(150) / 150, seed = 7)
+expect_true("radius" %in% names(bv2[[1]]@point_data))
