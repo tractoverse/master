@@ -24,7 +24,13 @@ interactive visualization with `rtists`.
 
 ## Installation
 
-You can install the development version of `master` from GitHub:
+Install the latest release from CRAN:
+
+``` r
+install.packages("master")
+```
+
+Or the development version from GitHub:
 
 ``` r
 # install.packages("pak")

@@ -30,3 +30,21 @@ m <- cbind(X = 0:10, Y = (0:10)^2 / 10, Z = 0)
 m2 <- reparametrize_3D_curve(m, n_points = 20)
 expect_identical(dim(m2), c(20L, 3L))
 expect_identical(colnames(m2), c("X", "Y", "Z"))
+
+# Input validation.
+expect_error(generate_centerline(n_points = 1), "n_points")
+expect_error(generate_centerline(interaction_length = -1), "interaction_length")
+expect_error(generate_centerline(arm_length = 0), "arm_length")
+expect_error(generate_centerline(angle = pi / 2), "angle")
+expect_error(generate_centerline(angle = -pi / 2), "angle")
+
+# rotation=0 (default) leaves the centreline in the xy-plane; a non-zero
+# rotation moves points out of it (spins about the Y axis).
+cl_rot <- generate_centerline(angle = 0.5, arm_length = 1, interaction_length = 2,
+                              rotation = pi / 2, n_points = 100)
+expect_true(max(abs(cl_rot[, "Z"])) > 1e-6)
+
+# vertical_bend lifts the centreline out of the xy-plane towards z.
+cl_vb <- generate_centerline(angle = 0.5, arm_length = 1, interaction_length = 2,
+                             vertical_bend = 0.3, n_points = 100)
+expect_true(max(abs(cl_vb[, "Z"])) > 1e-6)
