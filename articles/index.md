@@ -2,5 +2,5 @@
 
 ### All vignettes
 
-- [The pyramidal tract: anatomy and mathematical
-  model](https://tractoverse.github.io/master/articles/pyramidal-tract.md):
+- [Getting started with
+  master](https://tractoverse.github.io/master/articles/master.md):
