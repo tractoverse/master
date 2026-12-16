@@ -133,7 +133,11 @@ the rendered HTML it is embedded as an interactive widget:
 ```{r}
 #| label: fig-3d
 #| message: false
-rtists::plot3d(sc)
+if (requireNamespace("rtists", quietly = TRUE)) {
+  rtists::plot3d(sc)
+} else {
+  cat("rtists is not installed; skipping the interactive 3D widget.\n")
+}
 ```
 
 The default `backend = "threejs"` requires no extra packages. If you prefer the

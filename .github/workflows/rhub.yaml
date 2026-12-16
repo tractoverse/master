@@ -53,6 +53,25 @@ jobs:
         config: ${{ fromJson(needs.setup.outputs.containers) }}
     container:
       image: ${{ matrix.config.container }}
+    # master's only non-trivial Suggests are rtists (needed by the vignette,
+    # added explicitly below) and mockthat (used behind a
+    # requireNamespace() guard in tests), so we install only hard deps
+    # (Depends/Imports/LinkingTo) plus what vignette/tests need.
+    # RHUB_ACTIONS_DEPS_DEPENDENCIES selects the "hard" dependency set in
+    # r-hub/actions/setup-deps@f9c35f7 (r-hub's wrapper hardcodes
+    # install-quarto: false when forwarding to setup-r-dependencies, so we must
+    # provide the Quarto CLI ourselves). We pin setup-deps to the current main
+    # SHA (f9c35f7, "better cache key to avoid cache collisions"): the v1 tag
+    # lacks the platform-name cache-key suffix, so e.g. sanitizer builds
+    # (clang-asan, valgrind) can re-use caches from non-sanitizer builds and
+    # load incompatible packages. We use the env var rather than the
+    # `dependencies` input because the input is templated into `inp <- "..."`,
+    # and passing the quoted R expression "hard" through that wrapping is
+    # fragile; the env var branch is passed straight through and evaluated as R
+    # by r-lib/actions/setup-r-dependencies.
+    env:
+      _R_CHECK_FORCE_SUGGESTS_: "false"
+      RHUB_ACTIONS_DEPS_DEPENDENCIES: '"hard"'
 
     steps:
       - uses: r-hub/actions/checkout@v1
@@ -60,10 +79,45 @@ jobs:
         with:
           token: ${{ secrets.RHUB_TOKEN }}
           job-config: ${{ matrix.config.job-config }}
-      - uses: r-hub/actions/setup-deps@v1
+      # Install Quarto from its self-contained tarball instead of using
+      # quarto-dev/quarto-actions/setup. The generic rhub check-containers are
+      # heterogeneous: some lack `wget` (so that action fails at its download
+      # step with "wget: command not found", exit 127) and others lack
+      # `apt`/`sudo` (its install step then fails with "apt: command not
+      # found", exit 1). Fetching and extracting the tarball needs only
+      # curl/wget and no package manager or root, so it works across all
+      # of them. Pinning avoids the flaky release-manifest fetch entirely.
+      # Quarto is required because the package ships .qmd vignettes, which
+      # R CMD check needs to render.
+      - name: Install Quarto (tarball)
+        shell: bash
+        run: |
+          version=1.11.9
+          url="https://github.com/quarto-dev/quarto-cli/releases/download/v${version}/quarto-${version}-linux-amd64.tar.gz"
+          if command -v curl >/dev/null 2>&1; then
+            curl -fsSL "$url" -o /tmp/quarto.tar.gz
+          elif command -v wget >/dev/null 2>&1; then
+            wget -q -O /tmp/quarto.tar.gz "$url"
+          elif command -v python3 >/dev/null 2>&1; then
+            python3 -c "import urllib.request,sys; urllib.request.urlretrieve(sys.argv[1],'/tmp/quarto.tar.gz')" "$url"
+          else
+            echo "No curl, wget or python3 available to download Quarto" >&2
+            exit 1
+          fi
+          mkdir -p /tmp/quarto
+          tar -xzf /tmp/quarto.tar.gz -C /tmp/quarto --strip-components=1
+          echo "/tmp/quarto/bin" >> "$GITHUB_PATH"
+      # Hard deps plus the packages needed to build vignettes, run tests, and
+      # render the tutorial: knitr/quarto for the .qmd vignettes, rtists (a
+      # Suggests) for the interactive 3D chunk in the vignette, and tinytest
+      # for the test suite. _R_CHECK_FORCE_SUGGESTS_ is disabled (job env) so
+      # the Suggests we intentionally do not install do not surface as a
+      # check NOTE.
+      - uses: r-hub/actions/setup-deps@f9c35f7cf9f5d9ac82fae5367ac99458a6a68cbe
         with:
           token: ${{ secrets.RHUB_TOKEN }}
           job-config: ${{ matrix.config.job-config }}
+          extra-packages: 'any::rcmdcheck, any::knitr, any::quarto, any::tinytest, any::rtists'
       - uses: r-hub/actions/run-check@v1
         with:
           token: ${{ secrets.RHUB_TOKEN }}
@@ -78,6 +132,13 @@ jobs:
       fail-fast: false
       matrix:
         config: ${{ fromJson(needs.setup.outputs.platforms) }}
+    # See the linux-containers job: only hard deps plus vignette/test needs
+    # are installed, so tell R CMD check not to fail on the absent Suggests.
+    # RHUB_ACTIONS_DEPS_DEPENDENCIES selects the "hard" dependency set (see
+    # the linux-containers job comment).
+    env:
+      _R_CHECK_FORCE_SUGGESTS_: "false"
+      RHUB_ACTIONS_DEPS_DEPENDENCIES: '"hard"'
 
     steps:
       - uses: r-hub/actions/checkout@v1
@@ -89,10 +150,29 @@ jobs:
         with:
           token: ${{ secrets.RHUB_TOKEN }}
           job-config: ${{ matrix.config.job-config }}
-      - uses: r-hub/actions/setup-deps@v1
+      # Pin a specific Quarto release (instead of the action default "release",
+      # which fetches https://quarto.org/docs/download/_download.json on every
+      # run). That manifest fetch is flaky on some rhub platforms (cURL write
+      # failures -> exit 127), so pinning a version skips it and downloads a
+      # fixed release deterministically. Quarto is required because the
+      # package ships .qmd vignettes, which R CMD check needs to render.
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.11.9'
+      # Hard deps plus vignette/test-build packages only; see the
+      # linux-containers job for why the rest of the Suggests set is not
+      # installed on rhub.
+      # `local::.` pre-installs master into the workflow library. On Windows,
+      # the R subprocess spawned by the quarto CLI during the vignette
+      # rebuild does not see the temp library R CMD build installs the
+      # package into (quarto-dev/quarto-r#217); a pre-installed copy in
+      # R_LIBS_USER avoids the "there is no package called 'master'" failure
+      # seen on the rhub windows (R-devel) legs.
+      - uses: r-hub/actions/setup-deps@f9c35f7cf9f5d9ac82fae5367ac99458a6a68cbe
         with:
           job-config: ${{ matrix.config.job-config }}
           token: ${{ secrets.RHUB_TOKEN }}
+          extra-packages: 'any::rcmdcheck, any::knitr, any::quarto, any::tinytest, any::rtists, local::.'
       - uses: r-hub/actions/run-check@v1
         with:
           job-config: ${{ matrix.config.job-config }}
