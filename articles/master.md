@@ -148,7 +148,11 @@ pane, and in the rendered HTML it is embedded as an interactive widget:
 
 ``` r
 
-rtists::plot3d(sc)
+if (requireNamespace("rtists", quietly = TRUE)) {
+  rtists::plot3d(sc)
+} else {
+  cat("rtists is not installed; skipping the interactive 3D widget.\n")
+}
 ```
 
 Figure 2
@@ -172,7 +176,7 @@ f <- tempfile(fileext = ".csv")
 generate_csv(sc, f)
 readLines(f, n = 2)
 #> [1] "\"File\",\"Point\",\"X\",\"Y\",\"Z\",\"Tract\""                                         
-#> [2] "\"file1d723afc840f.csv\",0,-0.0880087949685234,-0.0807415737490649,0.0601182719050037,1"
+#> [2] "\"file1e6e204c2686.csv\",0,-0.0880087949685234,-0.0807415737490649,0.0601182719050037,1"
 ```
 
 ## Next steps

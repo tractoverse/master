@@ -34,9 +34,24 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="master-010">master 0.1.0<a class="anchor" aria-label="anchor" href="#master-010"></a></h2>
-<ul><li>Initial CRAN submission.</li>
+<ul><li>Initial CRAN release.</li>
+</ul><div class="section level3">
+<h3 id="features-0-1-0">Features<a class="anchor" aria-label="anchor" href="#features-0-1-0"></a></h3>
+<ul><li>
+<code><a href="../reference/generate_centerline.html">generate_centerline()</a></code> builds a reference centerline pathway: a flat central interaction segment with smooth bending arms, assembled by tangent-angle integration and reparametrized by curvilinear arc length.</li>
+<li>
+<code><a href="../reference/generate_centerline_pair.html">generate_centerline_pair()</a></code> creates the two rotated-and-shifted centerlines of a crossing configuration.</li>
+<li>
+<code><a href="../reference/create_axons.html">create_axons()</a></code> perturbs a centerline by zero-mean functional random fields of axons expressed in a B-spline basis with exponentially autocorrelated Gaussian coefficients.</li>
+<li>
+<code><a href="../reference/simulate_scenario.html">simulate_scenario()</a></code> simulates a full scenario (multiple bundles with a shared microstructural-attribute design).</li>
+<li>
+<code><a href="../reference/generate_csv.html">generate_csv()</a></code> exports simulated bundles to CSV for downstream tractography evaluation pipelines.</li>
+<li>Ships a “Getting started” vignette (<code>.qmd</code>), including 3D interactive visualization with <code>rtists</code>.</li>
 </ul></div>
-  </main></div>
+</div>
+  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+    </nav></aside></div>
 
 
     <footer><div class="pkgdown-footer-left">
