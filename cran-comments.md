@@ -6,9 +6,13 @@
 
 ## Check environments
 
-* Local (`R CMD check --as-cran`): 0 errors | 0 warnings | 2 NOTEs —
-  "New submission" (expected on first submission) and "README.md cannot be
-  checked without pandoc" (pandoc not on local PATH; CRAN has pandoc).
+* Local (`R CMD check --as-cran`): 0 errors | 0 warnings | 3 NOTEs, all
+  environmental:
+  * "New submission" (expected on first submission);
+  * "Files 'README.md' or 'NEWS.md' cannot be checked without 'pandoc'"
+    (pandoc not on local PATH; CRAN has pandoc);
+  * HTML manual validation skipped because the local HTML Tidy is too old
+    (CRAN checks with its own tooling).
 * GitHub Actions (R-CMD-check workflow, all green on commit `dae9946`):
   R release + devel + oldrel-1 on Ubuntu, R release on macOS and Windows,
   plus pkgdown and test-coverage.
