@@ -22,9 +22,3 @@
     stop(msg, call. = FALSE)
   }
 }
-
-# Small seam over requireNamespace() so the optional-dependency guards can be
-# tested with mockthat (which cannot mock base-package functions directly).
-is_pkg_available <- function(package) {
-  requireNamespace(package, quietly = TRUE)
-}

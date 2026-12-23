@@ -21,7 +21,6 @@ Description: Simulation of white-matter bundles (fascicles) and
 License: MIT + file LICENSE
 Encoding: UTF-8
 Imports:
-    S7 (>= 1.0.0),
     fiber
 Suggests:
     cli,
