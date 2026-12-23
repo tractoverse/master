@@ -18,11 +18,5 @@
 #' `fiber::bundle`, `fiber::bundle_set`) and drop straight into
 #' `rtists::plot3d()` for interactive visualization.
 #'
-#' @importFrom S7 S7_on_load
 #' @keywords internal
 "_PACKAGE"
-
-#' @keywords internal
-.onLoad <- function(libname, pkgname) {
-  S7_on_load()
-}

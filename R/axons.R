@@ -183,11 +183,11 @@ create_axons <- function(
   centerline <- as.matrix(centerline)
   n <- nrow(centerline)
   if (ncol(centerline) != 3L) {
-    cli::cli_abort("{.arg centerline} must be an N x 3 point matrix.")
+    .abort("{.arg centerline} must be an N x 3 point matrix.")
   }
   colnames(centerline) <- c("X", "Y", "Z")
   if (n_axons < 1L || n_basis < 1L || n_basis > n) {
-    cli::cli_abort("{.arg n_basis} must be in [1, nrow(centerline)].")
+    .abort("{.arg n_basis} must be in [1, nrow(centerline)].")
   }
 
   # One B-spline basis over the (arc-length) abscissa, shared by all axons.
@@ -220,10 +220,17 @@ create_axons <- function(
       } else if (length(radius) == n) {
         point_data$radius <- as.numeric(radius)
       } else {
-        cli::cli_abort(c(
-          "{.arg radius} must be a scalar or a vector of length nrow(centerline).",
-          "i" = "Got length {length(radius)} for {n} centreline points."
-        ))
+        .abort(
+          c(
+            "{.arg radius} must be a scalar or a vector of length nrow(centerline).",
+            "i" = "Got length {length(radius)} for {n} centreline points."
+          ),
+          base = sprintf(
+            "`radius` must be a scalar or a vector of length nrow(centerline). Got length %d for %d centreline points.",
+            length(radius), n
+          ),
+          .envir = environment()
+        )
       }
     }
 

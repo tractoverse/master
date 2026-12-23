@@ -26,7 +26,7 @@ generate_csv <- function(x, file, attribute = NULL) {
   } else if (fiber::is_streamline(x)) {
     list(x)
   } else {
-    cli::cli_abort("{.arg x} must be a fiber bundle_set, bundle or streamline.")
+    .abort("{.arg x} must be a fiber bundle_set, bundle or streamline.")
   }
 
   rows <- lapply(seq_along(streams), function(i) {
