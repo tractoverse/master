@@ -58,17 +58,17 @@ generate_centerline <- function(
     n_points = 1000L
 ) {
   if (!(n_points >= 2L)) {
-    cli::cli_abort("{.arg n_points} must be at least 2.")
+    .abort("{.arg n_points} must be at least 2.")
   }
   if (interaction_length <= 0) {
-    cli::cli_abort("{.arg interaction_length} must be strictly positive.")
+    .abort("{.arg interaction_length} must be strictly positive.")
   }
   if (arm_length <= 0) {
-    cli::cli_abort("{.arg arm_length} must be strictly positive.")
+    .abort("{.arg arm_length} must be strictly positive.")
   }
   angle <- as.numeric(angle)
   if (abs(angle) >= pi / 2) {
-    cli::cli_abort("{.arg angle} must lie inside (-pi/2, pi/2).")
+    .abort("{.arg angle} must lie inside (-pi/2, pi/2).")
   }
   arm_length <- as.numeric(arm_length)
   interaction_length <- as.numeric(interaction_length)

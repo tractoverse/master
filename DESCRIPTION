@@ -22,10 +22,9 @@ License: MIT + file LICENSE
 Encoding: UTF-8
 Imports:
     S7 (>= 1.0.0),
-    cli,
-    fiber,
-    rlang
+    fiber
 Suggests:
+    cli,
     knitr,
     pkgdown,
     rmarkdown,

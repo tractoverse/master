@@ -6,7 +6,7 @@ bundle_set <- fiber::bundle_set(bundles = list(b))
 
 # With rtists installed, plotting returns the plot3d result invisibly and
 # does not error.
-if (rlang::is_installed("rtists")) {
+if (requireNamespace("rtists", quietly = TRUE)) {
   expect_silent(master:::plot_fiber_object(b))
 } else {
   # The fallback message is the only observable behaviour without rtists.
@@ -14,10 +14,13 @@ if (rlang::is_installed("rtists")) {
 }
 
 # The fallback branch: when rtists is not installed, plot() prints a hint and
-# returns the object invisibly. Mock rlang::is_installed() to simulate this.
+# returns the object invisibly. Mock the is_pkg_available() seam to simulate
+# an absent rtists (mockthat cannot mock base requireNamespace() directly, so
+# the seam lives in master's namespace and is patched via mock_env).
 if (requireNamespace("mockthat", quietly = TRUE)) {
   mockthat::with_mock(
-    `rlang::is_installed` = function(...) FALSE,
+    `is_pkg_available` = function(package, ...) FALSE,
+    mock_env = asNamespace("master"),
     expect_stdout(master:::plot_fiber_object(b), "Install the 'rtists' package")
   )
 }
