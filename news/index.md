@@ -25,3 +25,14 @@
   evaluation pipelines.
 - Ships a “Getting started” vignette (`.qmd`), including 3D interactive
   visualization with `rtists`.
+
+### Dependencies
+
+- `Imports` is minimal: the package depends only on `fiber`.
+- `cli` is optional: errors use
+  [`cli::cli_abort()`](https://cli.r-lib.org/reference/cli_abort.html)
+  when it is installed and a plain base R message otherwise.
+- The [`plot()`](https://rdrr.io/r/graphics/plot.default.html)
+  convenience for fiber objects was removed; visualize with
+  [`rtists::plot3d()`](https://tractoverse.github.io/rtists/reference/plot3d.html)
+  directly.
